@@ -3,18 +3,18 @@
   "author": {
     "name": "Mantou-Arnold"
   },
-  "description": "用于模拟电路和混合信号电路的读图、拓扑与工作状态分析、仿真前检查及 RLC 教学原理图绘制。",
+  "description": "模拟与数字电路、RLC 原理图、PCB 原理图与布局布线审查、制板前检查、示波器与 FPGA 波形、DSP 频谱、仿真和实测差异分析。",
   "extensions": {
     "com.openai": {
       "interface": {
         "category": "Productivity",
         "developerName": "Mantou-Arnold",
         "displayName": "Electronics Toolkit",
-        "longDescription": "用于模拟电路和混合信号电路的读图、拓扑与工作状态分析、仿真前检查及 RLC 教学原理图绘制。",
-        "shortDescription": "电路推理与原理图"
+        "longDescription": "模拟与数字电路、RLC 原理图、PCB 原理图与布局布线审查、制板前检查、示波器与 FPGA 波形、DSP 频谱、仿真和实测差异分析。",
+        "shortDescription": "电路、PCB、波形及实验分析"
       }
     }
   },
   "name": "electronics-toolkit",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

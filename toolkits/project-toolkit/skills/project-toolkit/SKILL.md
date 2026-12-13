@@ -1,11 +1,12 @@
 ---
 name: project-toolkit
-description: "用于项目清理归档、目录与日志审计、恢复移动、明确可验证目标、代码维护或 Jupyter Notebook 搭建。"
+description: "项目整理与恢复、目标拆解、代码维护、Git 变更追踪及 Jupyter Notebook。"
 ---
 
 # Project Toolkit
 
-- 整理目录、审计可删项目、精简日志或恢复归档，读取 [项目清理](references/project-cleanup.md)。先确定项目范围和保护规则；需要审批的操作按逐项清单处理。
-- 明确目标和验收标准时读取 [目标定义](references/components/define-goal/SKILL.md)，根据实际可用能力记录目标。
-- 编写、改动和验证现有项目代码时读取 [代码维护](references/karpathy-guidelines.md)。改动限于当前任务，验证受影响的行为，避免顺带重构。
-- 创建、修改或校验 `.ipynb` 时读取 [Notebook](references/components/jupyter-notebook/SKILL.md)。区分实验笔记本与教程笔记本。
+- 定目标时明确产物、边界和一项可观察的完成条件。信息已足够就直接执行。
+- 代码任务从实际入口、有效配置和相关调用点入手。用最小修改解决当前问题，运行能区分修改前后的验证。沿用项目已有约定。
+- Git 项目先核对工作区状态和相关差异。只在需要时查指定路径的历史。保留他人修改，按实验或功能组织提交，简述动机与验证结果。只按授权提交或推送；不默认上传数据集、权重、密钥和运行日志。复现实验优先复用现有配置、版本号和原始指标，避免逐脚本记账。
+- 目录整理、缓存审计、恢复归档时用[项目清理](references/project-cleanup.md)。核对目标边界与恢复路径。
+- 创建或校验 Notebook 时用[Notebook](references/components/jupyter-notebook/SKILL.md)。按本组件实际安装目录定位 scripts/new_notebook.py 与模板，优先于上游示例中的全局路径，区分教程和实验。

@@ -3,18 +3,18 @@
   "author": {
     "name": "Mantou-Arnold"
   },
-  "description": "创建、改稿、美化、核查或导出科研演示、组会、答辩、论文图和实验数据图。统一内容、数据和版式，可选可编辑 PPTX、Beamer .tex、PDF 或组合交付；也适用于单独绘图。",
+  "description": "组会、答辩、科研 PPTX、Beamer 与论文图。按输出选择演示或绘图流程，保留数据和可编辑源稿。",
   "extensions": {
     "com.openai": {
       "interface": {
         "category": "Productivity",
         "developerName": "Mantou-Arnold",
         "displayName": "Scientific Toolkit",
-        "longDescription": "创建、改稿、美化、核查或导出科研演示、组会、答辩、论文图和实验数据图。统一内容、数据和版式，可选可编辑 PPTX、Beamer .tex、PDF 或组合交付；也适用于单独绘图。",
-        "shortDescription": "科研展示、绘图与美化"
+        "longDescription": "组会、答辩、科研 PPTX、Beamer 与论文图。按输出选择演示或绘图流程，保留数据和可编辑源稿。",
+        "shortDescription": "科研展示与数据图"
       }
     }
   },
   "name": "scientific-toolkit",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

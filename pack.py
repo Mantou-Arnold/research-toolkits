@@ -36,6 +36,13 @@ def check(name):
             json.loads(text)
         if p.suffix == ".py":
             ast.parse(text, filename=str(p))
+        if p.suffix == ".md" and "components" not in p.parts and "ppt-master" not in p.parts:
+            for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text):
+                if ":" in link:
+                    continue
+                target = (p.parent / link).resolve()
+                if folder.resolve() not in target.parents or not target.is_file():
+                    raise ValueError(f"Invalid local link in {p}: {link}")
         files.append(p)
     print(f"{slug}: {len(files)} files checked")
     return folder, files

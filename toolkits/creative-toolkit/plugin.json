@@ -3,18 +3,18 @@
   "author": {
     "name": "Mantou-Arnold"
   },
-  "description": "用于 Remotion 动画制作、语音合成、封面缩略图设计及网页视觉设计和审阅。",
+  "description": "Remotion 动画制作与渲染、网页视觉审阅、视频封面与旁白脚本。普通音视频理解、转录和总结交给原生能力。",
   "extensions": {
     "com.openai": {
       "interface": {
         "category": "Productivity",
         "developerName": "Mantou-Arnold",
         "displayName": "Creative Toolkit",
-        "longDescription": "用于 Remotion 动画制作、语音合成、封面缩略图设计及网页视觉设计和审阅。",
-        "shortDescription": "视频、音频与网页设计"
+        "longDescription": "Remotion 动画制作与渲染、网页视觉审阅、视频封面与旁白脚本。普通音视频理解、转录和总结交给原生能力。",
+        "shortDescription": "程序化动画、网页与封面设计"
       }
     }
   },
   "name": "creative-toolkit",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

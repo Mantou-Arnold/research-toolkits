@@ -1,10 +1,11 @@
 ---
 name: creative-toolkit
-description: "用于 Remotion 动画制作、语音合成、封面缩略图设计及网页视觉设计和审阅。"
+description: "Remotion 动画制作与渲染、网页视觉审阅、视频封面与旁白脚本。普通音视频理解、转录和总结交给原生能力。"
 ---
 
 # Creative Toolkit
 
-- 生成或修改 Remotion 项目用 [Remotion](references/remotion-best-practices.md)。
-- 需要配音时用 [多引擎语音](references/tts-skill.md)。
-- 缩略图用 [封面设计](references/youtube-thumbnail.md)，网页美化与页面审阅用 [网页视觉设计](references/design-taste-frontend.md)。以实际可用的渲染器、连接和凭据为准。
+- 程序化动画用[动画指南](references/remotion.md)。数学、信号或实验动画按真实数据和时间关系绘制。区分分镜、可编辑源文件与已渲染成片。
+- 网页布局、改版与视觉审阅用[页面检查](references/frontend.md)。按任务读取需要的案例。保留现有设计系统。
+- 封面突出一个主体和一句短标题。缩小到实际预览尺寸检查，避开平台角标。标题与内容一致。
+- 旁白按镜头时长写短句，标记单位与术语读音。仅在明确要求生成音频时使用已有且获准的语音能力，检查时长与截断。

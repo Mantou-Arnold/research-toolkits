@@ -3,18 +3,18 @@
   "author": {
     "name": "Mantou-Arnold"
   },
-  "description": "用于改写文章、技术说明及项目文档，减少生硬和防御性表达，保留作者意思、事实、引文及约束。",
+  "description": "仅在用户要求技术文档起草、文章改写、中文表达校对、去 AI 腔或论证审查时使用。普通问答、代码和进度说明直接处理。",
   "extensions": {
     "com.openai": {
       "interface": {
         "category": "Productivity",
         "developerName": "Mantou-Arnold",
         "displayName": "Writing Toolkit",
-        "longDescription": "用于改写文章、技术说明及项目文档，减少生硬和防御性表达，保留作者意思、事实、引文及约束。",
-        "shortDescription": "技术写作与文风修订"
+        "longDescription": "仅在用户要求技术文档起草、文章改写、中文表达校对、去 AI 腔或论证审查时使用。普通问答、代码和进度说明直接处理。",
+        "shortDescription": "技术写作、论证与定点改稿"
       }
     }
   },
   "name": "writing-toolkit",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

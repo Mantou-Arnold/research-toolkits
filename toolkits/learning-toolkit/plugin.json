@@ -3,18 +3,18 @@
   "author": {
     "name": "Mantou-Arnold"
   },
-  "description": "用于课程学习、考前复习、循序提示、例题教学、作业反馈和实操教程。按用户目标与时间选择学习路线，引用用户材料并记录学习进度。",
+  "description": "即时答疑、考试冲刺、课程规划、教程、反馈、科研检索词。仅应邀进行导师追问或优化提示词。",
   "extensions": {
     "com.openai": {
       "interface": {
         "category": "Productivity",
         "developerName": "Mantou-Arnold",
         "displayName": "Learning Toolkit",
-        "longDescription": "用于课程学习、考前复习、循序提示、例题教学、作业反馈和实操教程。按用户目标与时间选择学习路线，引用用户材料并记录学习进度。",
-        "shortDescription": "学习路线、备考与教程"
+        "longDescription": "即时答疑、考试冲刺、课程规划、教程、反馈、科研检索词。仅应邀进行导师追问或优化提示词。",
+        "shortDescription": "从一道题到考试冲刺与科研选题"
       }
     }
   },
   "name": "learning-toolkit",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
