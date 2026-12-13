@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mantou-Arnold"
+  },
+  "description": "创建、改稿、美化、核查或导出科研演示、组会、答辩、论文图和实验数据图。统一内容、数据和版式，可选可编辑 PPTX、Beamer .tex、PDF 或组合交付；也适用于单独绘图。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "developerName": "Mantou-Arnold",
+        "displayName": "Scientific Toolkit",
+        "longDescription": "创建、改稿、美化、核查或导出科研演示、组会、答辩、论文图和实验数据图。统一内容、数据和版式，可选可编辑 PPTX、Beamer .tex、PDF 或组合交付；也适用于单独绘图。",
+        "shortDescription": "科研展示、绘图与美化"
+      }
+    }
+  },
+  "name": "scientific-toolkit",
+  "version": "1.0.0"
+}

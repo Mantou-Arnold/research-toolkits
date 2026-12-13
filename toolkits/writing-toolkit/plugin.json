@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mantou-Arnold"
+  },
+  "description": "用于改写文章、技术说明及项目文档，减少生硬和防御性表达，保留作者意思、事实、引文及约束。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "developerName": "Mantou-Arnold",
+        "displayName": "Writing Toolkit",
+        "longDescription": "用于改写文章、技术说明及项目文档，减少生硬和防御性表达，保留作者意思、事实、引文及约束。",
+        "shortDescription": "技术写作与文风修订"
+      }
+    }
+  },
+  "name": "writing-toolkit",
+  "version": "1.0.0"
+}

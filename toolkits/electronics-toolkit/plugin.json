@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mantou-Arnold"
+  },
+  "description": "用于模拟电路和混合信号电路的读图、拓扑与工作状态分析、仿真前检查及 RLC 教学原理图绘制。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "developerName": "Mantou-Arnold",
+        "displayName": "Electronics Toolkit",
+        "longDescription": "用于模拟电路和混合信号电路的读图、拓扑与工作状态分析、仿真前检查及 RLC 教学原理图绘制。",
+        "shortDescription": "电路推理与原理图"
+      }
+    }
+  },
+  "name": "electronics-toolkit",
+  "version": "1.0.0"
+}

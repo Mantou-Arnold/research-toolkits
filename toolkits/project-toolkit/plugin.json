@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mantou-Arnold"
+  },
+  "description": "用于项目清理归档、目录与日志审计、恢复移动、明确可验证目标、代码维护或 Jupyter Notebook 搭建。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "developerName": "Mantou-Arnold",
+        "displayName": "Project Toolkit",
+        "longDescription": "用于项目清理归档、目录与日志审计、恢复移动、明确可验证目标、代码维护或 Jupyter Notebook 搭建。",
+        "shortDescription": "项目维护、目标与代码"
+      }
+    }
+  },
+  "name": "project-toolkit",
+  "version": "1.0.0"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Mantou-Arnold"
+  },
+  "description": "用于 Remotion 动画制作、语音合成、封面缩略图设计及网页视觉设计和审阅。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "developerName": "Mantou-Arnold",
+        "displayName": "Creative Toolkit",
+        "longDescription": "用于 Remotion 动画制作、语音合成、封面缩略图设计及网页视觉设计和审阅。",
+        "shortDescription": "视频、音频与网页设计"
+      }
+    }
+  },
+  "name": "creative-toolkit",
+  "version": "1.0.0"
+}
