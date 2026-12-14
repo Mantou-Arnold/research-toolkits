@@ -1,73 +1,54 @@
 # Research Toolkits
 
-**从示波器上的一条曲线，到答辩里的一张图。** 六个可独立使用的中文 AI 工具包，覆盖电子工程学习、实验、研究与表达。
+[English](README.en.md) · [更新记录](CHANGELOG.md) · [组件来源](THIRD_PARTY.md)
 
-简体中文 · [English](README.en.md) · [1.1 更新与精简记录](CHANGELOG.md) · [来源与许可](THIRD_PARTY.md)
+Research Toolkits 是一组面向 AI Agent 的中文插件，包含六个可以独立安装的 Skill，覆盖课程学习、电子实验、科研展示、写作、项目维护和创意制作。
 
-## 一分钟试用
+我把平时反复告诉 Agent 的工作方法整理进了这六个入口。读论文时，我希望它帮我找到自己还叫不出名字的研究问题。改实验报告时，我希望它保留异常数据，分清实测现象和推测原因。几周后重新打开项目，我希望它能从代码和提交记录里找回线索，省去给每个脚本写说明的工夫。
 
-先跑一段可核对结果的波形分析。需要 Git 和 Python 3.9+，示例只用标准库，无需模型密钥或 GPU。
+## 六个 Skill 分别改变了什么？
 
-```bash
-git clone https://github.com/Mantou-Arnold/research-toolkits.git
-cd research-toolkits
-python examples/wave_demo.py
-```
-
-[示例](examples/wave_demo.py) 临时生成 1,000 个样本，采样率 10 kHz，信号为 $x(t)=2+3\sin(2\pi\cdot100t)$ V。脚本调用工具包里的计算程序，逐项与理论值核对，结束后自动清理示例 CSV。
-
-| 量 | 预期结果 | 读数含义 |
-| --- | ---: | --- |
-| 均值 | 2 V | 直流偏置 |
-| 峰峰值 | 6 V | 最大值减最小值 |
-| 有效值 | 2.9155 V | 含直流分量 |
-| 交流有效值 | 2.1213 V | 去掉均值后计算 |
-| 上穿频率 | 100 Hz | 根据多个完整周期估计 |
-
-同一条波形出现两个有效值时，先检查仪表是否去除了直流。把这个问题交给 [Electronics](toolkits/electronics-toolkit/skills/electronics-toolkit/references/waveforms.md)，再结合仪器耦合方式和实际测点解释差异。
-
-**换成自己的数据**　准备首行是列名的 CSV，时间以秒计，样本等间隔。将命令里的文件名、时间列和电压列替换成自己的值。
-
-```bash
-python toolkits/electronics-toolkit/skills/electronics-toolkit/references/wave_stats.py trace.csv time CH1
-```
-
-采样间隔与中位数相差超过 1% 时程序会拒绝计算。上穿法适合稳定单周期波形，周期不足或不稳定时频率可能返回 `null`。多音与噪声信号请结合频谱分析。PCB 审阅另见[设计到投板检查](toolkits/electronics-toolkit/skills/electronics-toolkit/references/pcb.md)，实际 ERC、DRC 和制造规则由项目工具与板厂决定。
-
-## 按任务选一个入口
-
-| 工具包 | 适用任务 | 可以直接试的请求 |
+| Skill | 交给 Agent 的任务 | 它会怎么做 |
 | --- | --- | --- |
-| [Learning](toolkits/learning-toolkit/skills/learning-toolkit/SKILL.md) | 备考、科研检索与口试 | 远处雷达点越来越少。给我两个可能的机制、检索词和一个能区分它们的观测。 |
-| [Electronics](toolkits/electronics-toolkit/skills/electronics-toolkit/SKILL.md) | 电路、PCB、实测与仿真 | 沿着时钟线追踪回流路径，把截图能看出的问题和需要叠层确认的问题分开。 |
-| [Scientific](toolkits/scientific-toolkit/skills/scientific-toolkit/SKILL.md) | 科研图、组会与答辩 | 把结果整理成 8 分钟组会，指出每张图支持的判断，保留单位和样本量。 |
-| [Writing](toolkits/writing-toolkit/skills/writing-toolkit/SKILL.md) | 中文改稿与技术说明 | 只改结果讨论，保留异常点、测量条件和因果方向，直接给终稿。 |
-| [Project](toolkits/project-toolkit/skills/project-toolkit/SKILL.md) | Git、目录整理与 Notebook | 用相关提交解释输入形状的变化。先检查工作区，保留本地修改。 |
-| [Creative](toolkits/creative-toolkit/skills/creative-toolkit/SKILL.md) | 动画、网页与封面 | 给 FFT 蝶形运算写一段 20 秒分镜，标出转场帧和每个数的来源。 |
+| [Learning](toolkits/learning-toolkit/skills/learning-toolkit/SKILL.md) | 学一个概念、准备考试、探索选题 | 单题直接讲。整门课复习时按题关联讲义；研究思路模糊时提炼检索词和可验证的假设。 |
+| [Electronics](toolkits/electronics-toolkit/skills/electronics-toolkit/SKILL.md) | 读电路图、审查 PCB、解释波形 | 从节点和测点出发，沿信号路径找出最早的偏差，提出能区分不同原因的复测方法。 |
+| [Scientific](toolkits/scientific-toolkit/skills/scientific-toolkit/SKILL.md) | 准备论文图、组会或答辩 | 先把每个判断对应到图表和数据，再按听众与时长安排内容，按需制作 PPTX 或 Beamer。 |
+| [Writing](toolkits/writing-toolkit/skills/writing-toolkit/SKILL.md) | 修改论文、实验报告或技术文档 | 按指定范围直接改稿，保留数字、单位、比较条件和因果方向。 |
+| [Project](toolkits/project-toolkit/skills/project-toolkit/SKILL.md) | 接手已有项目、整理文件、编写 Notebook | 从实际入口、配置和相关 Git 记录恢复上下文，保护本地修改，用最小测试验证变更。 |
+| [Creative](toolkits/creative-toolkit/skills/creative-toolkit/SKILL.md) | 制作教学动画、设计页面和封面 | 把过程拆成时间点和画面，用计算结果驱动动画，按真实观看尺寸检查可读性。 |
 
-## 三种使用方式
+## 从一个科研问题开始
 
-1. **直接阅读。** 点击上表查看对应的 `SKILL.md`。在普通聊天中，粘贴需要的段落和材料。助手读不到本地文件时，一并提供所引用的指南。
-2. **作为技能使用。** 把 `toolkits/<名称>/skills/<名称>/` 整个目录复制到支持 Agent Skills 的客户端技能目录。以学习为例，复制 [learning-toolkit](toolkits/learning-toolkit/skills/learning-toolkit)，保留内部目录结构。只注册顶层入口，组件留给入口按需读取。
-3. **生成插件包。** 在项目根目录运行下列命令。前两行分别检查包结构、运行波形单测。后两行分别打包 Electronics、打包全部六个。输出位于 `dist/`，ZIP 根目录包含 `plugin.json` 和 `skills/`。导入前确认客户端支持此格式。
+> 我发现远处车辆的雷达点越来越少。这个现象该搜什么？先别推荐网络结构。
 
-```bash
-python pack.py --check
-python -m unittest discover -s tests
-python pack.py electronics
-python pack.py
-```
+Learning 会先拆开两个可能同时存在的原因。
 
-可选名称为 `learning`、`electronics`、`scientific`、`writing`、`project`、`creative`。只想下载源码也可以[下载 ZIP](https://github.com/Mantou-Arnold/research-toolkits/archive/refs/heads/main.zip)。
+| 可能的原因 | 英文检索词 | 可以比较什么 |
+| --- | --- | --- |
+| 距离增大，同一辆车覆盖的角度单元变少 | angular resolution, range-dependent point density | 在车身尺寸和朝向接近时，比较目标占据的角度单元数。 |
+| 回波减弱，更多测量落在检测门限以下 | radar detection threshold, low-SNR target detection | 有门限前数据时，比较相同目标区域内的信号强度和过门限比例。 |
 
-## 怎样少做重复工作
+这时可以继续说「当我的导师，每轮只追问一个问题」，也可以直接问「只有点云，没有原始张量，哪些判断还能验证？」。前者进入模拟口试，后者直接分析现有数据能提供哪些证据。
 
-- 只问一道题时直接讲。提供整门课资料并要求临考训练时，才进入按题串讲、错因标签和变式练习。模拟导师每次只追问一个问题。
-- 先让 Electronics 核对数据，再让 Scientific 组织图表。最后交给 Writing 的是带单位与实验条件的原始结论，避免在多轮改稿中丢失事实。
-- Project 从当前源码、配置和相关提交恢复线索。一次实验提交说明动机与验证结果，避免逐个脚本维护流水账。
+## 为什么只保留六个入口？
 
-## 范围与贡献
+**让日常任务足够轻。** 一道题可以在当前对话里讲完。只有明确要求按课程资料持续训练时，才需要题库和学习记录。
 
-公开版保留六个工作流和可再分发的组件。部分电路、创作及绘图流程提供方法指南。具体 PDF 解析、TeX 编译、音视频渲染、EDA 检查依赖对应的本地软件或服务。工具包数据按文件体积统计，实际对话开销取决于客户端读取了哪些内容。
+**让专业方法按需出现。** 每个工具包用一份 `SKILL.md` 说明任务范围。Agent 可以根据当前问题继续读取 `references/` 中的指南、模板或脚本。只改一段结果讨论时，用不到整套科研演示流程。
 
-欢迎在 [Issues](https://github.com/Mantou-Arnold/research-toolkits/issues) 提供脱敏输入、预期与实际结果。提交修改前请运行上面的检查，涉及教学或写作规则时附上一组输入与期望行为。原创部分使用 [MIT](LICENSE)，第三方组件保留[各自许可](THIRD_PARTY.md)。
+**让项目本身保存进度。** 源码记录实现，配置记录实验条件，Git 记录变化。把关键动机写进提交说明，下一次就能从具体问题出发查证。
+
+## 安装
+
+从上表选择需要的工具包。[下载源码](https://github.com/Mantou-Arnold/research-toolkits/archive/refs/heads/main.zip)并解压，或克隆仓库。
+
+- **支持 Agent Skills 的客户端**：以 Learning 为例，复制 [skills/learning-toolkit](toolkits/learning-toolkit/skills/learning-toolkit) 整个目录到客户端的技能目录。保留内部结构，只注册顶层入口。
+- **支持插件 ZIP 的客户端**：在仓库根目录运行 `python pack.py learning`，导入 `dist/learning-toolkit.zip`。使用 Python 3.9+，省略名称可打包全部六个。客户端需支持根目录含 `plugin.json` 与 `skills/` 的插件格式。
+
+安装后可以直接点名工具包，例如「用 Learning Toolkit 帮我把这个想法变成论文检索式」。自动匹配取决于客户端。仿真、编译、渲染等操作需要相应的软件和文件访问权限。
+
+## 参与改进
+
+欢迎在 [Issues](https://github.com/Mantou-Arnold/research-toolkits/issues) 贴一条脱敏后的真实请求，说明 Agent 在哪一步做错了、漏掉了什么，或者多做了什么。能用一句话解决的问题，优先把那句话写清楚。
+
+[打包与检查](pack.py) · [波形计算示例](examples/wave_demo.py) · [MIT 许可](LICENSE) · [第三方许可](THIRD_PARTY.md)
